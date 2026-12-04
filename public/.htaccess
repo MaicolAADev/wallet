@@ -1,0 +1,9 @@
+# Apache: envía todas las peticiones al front controller.
+RewriteEngine On
+
+# PHP-FPM/CGI no pasa el header Authorization por defecto (necesario para HTTP Basic).
+RewriteCond %{HTTP:Authorization} .
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ index.php [L]
